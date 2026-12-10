@@ -1000,7 +1000,7 @@
           </div>
 
           <button type="button" id="llmConnectionGraphic" onclick="openLlmConnectionDrawer()" class="w-full flex items-center justify-center gap-2 py-1 px-2 rounded-xl border border-zetaBorder bg-zetaCard/70 hover:bg-zetaCard transition active:scale-[0.99]" aria-label="LLM connection status">
-            <span class="flex items-center gap-1.5" aria-hidden="true"><svg data-llm-icon="gemini" class="w-4 h-4 text-zetaGlow transition-transform duration-150" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.5 4 1 7.5 4 9-3 1.5-3.5 5-4 9-.5-4-1-7.5-4-9 3-1.5 3.5-5 4-9Z"/><path fill="currentColor" d="M19 3c.28 1.8.6 3.1 2 4-1.4.9-1.72 2.2-2 4-.28-1.8-.6-3.1-2-4 1.4-.9 1.72-2.2 2-4Z"/></svg><span class="text-slate-600">↔</span><svg data-llm-icon="workstation" class="w-4 h-4 text-zetaGlow transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><line x1="12" y1="16" x2="12" y2="19"/><line x1="8" y1="20.5" x2="16" y2="20.5"/></svg><span class="text-slate-600">↔</span><svg data-llm-icon="deviceIphone" class="w-4 h-4 text-zetaGlow transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 16.2 8.1 4.5 4.5 0 0 1 17.5 17H6Z"/></svg><span class="text-slate-600">↔</span><svg data-llm-icon="deviceIpad" class="w-4 h-4 text-zetaGlow transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="5.3" r="0.55" fill="currentColor" stroke="none"/></svg></span><span class="flex items-center gap-1 text-[9px] text-slate-400 min-w-0"><span data-llm-status-dot class="inline-block w-2 h-2 rounded-full bg-slate-500"></span><span data-llm-status-label class="truncate">Not verified · Google Gemini</span><span>⚙</span></span>
+            <span class="flex items-center gap-1.5" aria-hidden="true"><svg data-llm-icon="gemini" class="w-4 h-4 text-zetaGlow transition-transform duration-150" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.5 4 1 7.5 4 9-3 1.5-3.5 5-4 9-.5-4-1-7.5-4-9 3-1.5 3.5-5 4-9Z"/><path fill="currentColor" d="M19 3c.28 1.8.6 3.1 2 4-1.4.9-1.72 2.2-2 4-.28-1.8-.6-3.1-2-4 1.4-.9 1.72-2.2 2-4Z"/></svg><span class="text-slate-600">↔</span><svg data-llm-icon="workstation" class="w-4 h-4 text-zetaGlow transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><line x1="12" y1="16" x2="12" y2="19"/><line x1="8" y1="20.5" x2="16" y2="20.5"/></svg><span class="text-slate-600">↔</span><svg data-llm-icon="deviceIphone" class="w-4 h-4 text-zetaGlow transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 16.2 8.1 4.5 4.5 0 0 1 17.5 17H6Z"/></svg><span class="text-slate-600">↔</span><svg data-llm-icon="deviceIpad" class="w-4 h-4 text-zetaGlow transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span><span class="flex items-center gap-1 text-[9px] text-slate-400 min-w-0"><span data-llm-status-dot class="inline-block w-2 h-2 rounded-full bg-slate-500"></span><span data-llm-status-label class="truncate">Not verified · Google Gemini</span><span>⚙</span></span>
           </button>
 
           <div id="mentionAutocomplete" class="hidden fixed z-[75] bg-zetaSidebar border border-zetaBorder rounded-xl shadow-2xl max-h-48 overflow-y-auto scroll-touch py-1"></div>
@@ -1037,15 +1037,15 @@
   </div>
 
   <!-- Compact LLM Connection Drawer: opened from the status button above the input box.
-       Holds Gemini key/model plus one block per local profile (workstation, deviceIphone = Oracle Cloud, deviceIpad).
+       Holds Gemini key/model plus one block per local profile (workstation, deviceIphone = Oracle Cloud, deviceIpad = Proxy / OpenRouter).
        Field ids follow llmDrawer<Field>_<profileKey> and are read in saveLlmDrawer() and testLlmDrawerEndpoint(). -->
   <div id="llmConnectionDrawer" class="fixed inset-y-0 right-0 z-[55] w-80 sm:w-[28rem] bg-zetaSidebar border-l border-zetaBorder flex flex-col transform translate-x-full transition-transform duration-200 ease-in-out header-safe bottom-safe shadow-2xl">
     <div class="p-4 border-b border-zetaBorder flex items-center justify-between bg-zetaCard"><div><h2 class="text-sm font-bold text-white">🔌 LLM Connection</h2><p class="text-[10px] text-slate-500 mt-1">Edit LLM settings without opening Setup.</p></div><button onclick="toggleLlmConnectionDrawer(false)" class="text-slate-400 hover:text-white text-2xl" aria-label="Close">&times;</button></div>
     <div class="p-4 overflow-y-auto space-y-4 flex-1 scroll-touch">
-      <div class="p-3 bg-zetaCard border border-zetaBorder rounded-xl space-y-2"><label class="block text-[10px] font-bold text-zetaLight uppercase">Active routine LLM</label><select id="llmDrawerProfileSelect" onchange="onLlmDrawerProfileChange(this.value)" class="w-full bg-zetaInput border border-zetaBorder rounded-lg px-3 py-2 text-white text-xs"><option value="gemini">☁️ Google Gemini</option><option value="workstation">💻 Laptop / Workstation</option><option value="deviceIphone">☁️ Oracle Cloud — Stheno 8B Q4_K_M</option><option value="deviceIpad">📱 iPad — On-Device Stheno</option><option value="auto">⚡ Smart Auto-Routing</option></select><p id="llmDrawerProfileHint" class="text-[10px] text-slate-500"></p></div>
+      <div class="p-3 bg-zetaCard border border-zetaBorder rounded-xl space-y-2"><label class="block text-[10px] font-bold text-zetaLight uppercase">Active routine LLM</label><select id="llmDrawerProfileSelect" onchange="onLlmDrawerProfileChange(this.value)" class="w-full bg-zetaInput border border-zetaBorder rounded-lg px-3 py-2 text-white text-xs"><option value="gemini">☁️ Google Gemini</option><option value="workstation">💻 Laptop / Workstation</option><option value="deviceIphone">☁️ Oracle Cloud — Stheno 8B Q4_K_M</option><option value="deviceIpad">🌐 Proxy — OpenRouter / hosted API</option><option value="auto">⚡ Smart Auto-Routing</option></select><p id="llmDrawerProfileHint" class="text-[10px] text-slate-500"></p></div>
       <div class="p-3 bg-zetaCard border border-zetaBorder rounded-xl space-y-2"><b class="text-[10px] text-zetaLight uppercase">☁️ Google Gemini</b><input id="llmDrawerApiKey" type="password" autocomplete="off" placeholder="Gemini API key" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-xs text-white"><select id="llmDrawerModel" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-xs text-white"><option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option><option value="gemini-3.6-flash">gemini-3.6-flash</option><option value="gemini-3.7-flash">gemini-3.7-flash</option><option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview</option></select></div>
-      <div class="p-3 bg-zetaCard border border-zetaBorder rounded-xl space-y-2"><div class="flex items-center justify-between"><b class="text-[10px] text-zetaLight uppercase flex items-center gap-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><line x1="12" y1="16" x2="12" y2="19"/><line x1="8" y1="20.5" x2="16" y2="20.5"/></svg>Laptop / Workstation</b><span id="llmDrawerTestStatus_workstation" class="text-[9px] text-slate-500">Not tested</span></div><input id="llmDrawerUrl_workstation" placeholder="Endpoint URL" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerFallbackUrl_workstation" placeholder="Fallback URL (e.g. ngrok) — optional" title="Tried only if the LAN address above doesn't answer, so this still works when your phone is off the laptop's WiFi." class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerModel_workstation" placeholder="Model ID" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerKey_workstation" type="password" autocomplete="off" placeholder="API key (optional)" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><div class="grid grid-cols-2 gap-2"><input id="llmDrawerContext_workstation" type="number" placeholder="Context" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerPing_workstation" type="number" placeholder="Ping ms" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"></div><button type="button" onclick="testLlmDrawerEndpoint('workstation')" class="w-full bg-zetaInput hover:bg-zetaBorder text-slate-200 border border-zetaBorder text-[10px] font-medium py-1.5 rounded-lg transition active:scale-95">🔌 Test Connection</button></div><div class="p-3 bg-zetaCard border border-zetaBorder rounded-xl space-y-2"><div class="flex items-center justify-between"><b class="text-[10px] text-zetaLight uppercase flex items-center gap-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 16.2 8.1 4.5 4.5 0 0 1 17.5 17H6Z"/></svg>Oracle Cloud</b><span id="llmDrawerTestStatus_deviceIphone" class="text-[9px] text-slate-500">Not tested</span></div><input id="llmDrawerUrl_deviceIphone" placeholder="https://your-instance.sslip.io/v1" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerModel_deviceIphone" placeholder="Model ID" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerKey_deviceIphone" type="password" autocomplete="off" placeholder="API key (llama-server --api-key)" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><div class="grid grid-cols-2 gap-2"><input id="llmDrawerContext_deviceIphone" type="number" placeholder="Context" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerPing_deviceIphone" type="number" placeholder="Ping ms" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"></div><button type="button" onclick="testLlmDrawerEndpoint('deviceIphone')" class="w-full bg-zetaInput hover:bg-zetaBorder text-slate-200 border border-zetaBorder text-[10px] font-medium py-1.5 rounded-lg transition active:scale-95">🔌 Test Connection</button></div><div class="p-3 bg-zetaCard border border-zetaBorder rounded-xl space-y-2"><div class="flex items-center justify-between"><b class="text-[10px] text-zetaLight uppercase flex items-center gap-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="5.3" r="0.55" fill="currentColor" stroke="none"/></svg>iPad</b><span id="llmDrawerTestStatus_deviceIpad" class="text-[9px] text-slate-500">Not tested</span></div><input id="llmDrawerUrl_deviceIpad" placeholder="Endpoint URL" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerModel_deviceIpad" placeholder="Model ID" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerKey_deviceIpad" type="password" autocomplete="off" placeholder="API key (optional)" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><div class="grid grid-cols-2 gap-2"><input id="llmDrawerContext_deviceIpad" type="number" placeholder="Context" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerPing_deviceIpad" type="number" placeholder="Ping ms" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"></div><button type="button" onclick="testLlmDrawerEndpoint('deviceIpad')" class="w-full bg-zetaInput hover:bg-zetaBorder text-slate-200 border border-zetaBorder text-[10px] font-medium py-1.5 rounded-lg transition active:scale-95">🔌 Test Connection</button></div>
-      <div class="text-[10px] text-slate-500 leading-relaxed"><b class="text-slate-300">Fallback:</b> Laptop, Oracle Cloud, and iPad profiles do not fall back to Gemini. Only Smart Auto-Routing can.</div>
+      <div class="p-3 bg-zetaCard border border-zetaBorder rounded-xl space-y-2"><div class="flex items-center justify-between"><b class="text-[10px] text-zetaLight uppercase flex items-center gap-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><line x1="12" y1="16" x2="12" y2="19"/><line x1="8" y1="20.5" x2="16" y2="20.5"/></svg>Laptop / Workstation</b><span id="llmDrawerTestStatus_workstation" class="text-[9px] text-slate-500">Not tested</span></div><input id="llmDrawerUrl_workstation" placeholder="Endpoint URL" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerFallbackUrl_workstation" placeholder="Fallback URL (e.g. ngrok) — optional" title="Tried only if the LAN address above doesn't answer, so this still works when your phone is off the laptop's WiFi." class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerModel_workstation" placeholder="Model ID" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerKey_workstation" type="password" autocomplete="off" placeholder="API key (optional)" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><div class="grid grid-cols-2 gap-2"><input id="llmDrawerContext_workstation" type="number" placeholder="Context" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerPing_workstation" type="number" placeholder="Ping ms" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"></div><button type="button" onclick="testLlmDrawerEndpoint('workstation')" class="w-full bg-zetaInput hover:bg-zetaBorder text-slate-200 border border-zetaBorder text-[10px] font-medium py-1.5 rounded-lg transition active:scale-95">🔌 Test Connection</button></div><div class="p-3 bg-zetaCard border border-zetaBorder rounded-xl space-y-2"><div class="flex items-center justify-between"><b class="text-[10px] text-zetaLight uppercase flex items-center gap-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 16.2 8.1 4.5 4.5 0 0 1 17.5 17H6Z"/></svg>Oracle Cloud</b><span id="llmDrawerTestStatus_deviceIphone" class="text-[9px] text-slate-500">Not tested</span></div><input id="llmDrawerUrl_deviceIphone" placeholder="https://your-instance.sslip.io/v1" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerModel_deviceIphone" placeholder="Model ID" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerKey_deviceIphone" type="password" autocomplete="off" placeholder="API key (llama-server --api-key)" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><div class="grid grid-cols-2 gap-2"><input id="llmDrawerContext_deviceIphone" type="number" placeholder="Context" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerPing_deviceIphone" type="number" placeholder="Ping ms" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"></div><button type="button" onclick="testLlmDrawerEndpoint('deviceIphone')" class="w-full bg-zetaInput hover:bg-zetaBorder text-slate-200 border border-zetaBorder text-[10px] font-medium py-1.5 rounded-lg transition active:scale-95">🔌 Test Connection</button></div><div class="p-3 bg-zetaCard border border-zetaBorder rounded-xl space-y-2"><div class="flex items-center justify-between"><b class="text-[10px] text-zetaLight uppercase flex items-center gap-1"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>Proxy</b><span id="llmDrawerTestStatus_deviceIpad" class="text-[9px] text-slate-500">Not tested</span></div><input id="llmDrawerUrl_deviceIpad" placeholder="https://openrouter.ai/api/v1" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerModel_deviceIpad" placeholder="deepseek/deepseek-v4.1-flash" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerKey_deviceIpad" type="password" autocomplete="off" placeholder="API key (OpenRouter sk-or-...)" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><div class="grid grid-cols-2 gap-2"><input id="llmDrawerContext_deviceIpad" type="number" placeholder="Context" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"><input id="llmDrawerPing_deviceIpad" type="number" placeholder="Ping ms" class="w-full bg-zetaInput border border-zetaBorder rounded px-2.5 py-2 text-[11px] text-white"></div><button type="button" onclick="testLlmDrawerEndpoint('deviceIpad')" class="w-full bg-zetaInput hover:bg-zetaBorder text-slate-200 border border-zetaBorder text-[10px] font-medium py-1.5 rounded-lg transition active:scale-95">🔌 Test Connection</button></div>
+      <div class="text-[10px] text-slate-500 leading-relaxed"><b class="text-slate-300">Fallback:</b> Laptop, Oracle Cloud, and Proxy profiles do not fall back to Gemini. Only Smart Auto-Routing can.</div>
     </div><div class="p-3 border-t border-zetaBorder bg-zetaCard/60 flex gap-2"><button onclick="verifyActiveLlmFromDrawer()" class="flex-1 bg-zetaInput border border-zetaBorder text-slate-200 py-2 rounded-xl text-xs">🧪 Verify Active</button><button onclick="saveLlmDrawer()" class="flex-1 bg-zetaAccent text-white py-2 rounded-xl text-xs font-semibold">Save & Apply</button></div>
   </div>
 
@@ -1680,7 +1680,7 @@
               <option value="gemini">☁️ Cloud (Gemini) — Default</option>
               <option value="workstation">💻 Workstation (Laptop) — Magnum 12B v2</option>
               <option value="deviceIphone">☁️ Oracle Cloud — Stheno 8B Q4_K_M</option>
-              <option value="deviceIpad">📱 On-Device (iPad Air) — Stheno 8B Q3_K_M</option>
+              <option value="deviceIpad">🌐 Proxy — OpenRouter / hosted API</option>
               <option value="auto">⚡ Smart Auto-Routing (Laptop → Device → Cloud)</option>
             </select>
             <p class="text-[10px] text-slate-500 mt-1" id="llmProfileActiveHint"></p>
@@ -1726,14 +1726,14 @@
             </div>
             <div class="p-2.5 bg-zetaCard border border-zetaBorder rounded-lg space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-bold text-zetaGlow uppercase tracking-wider">iPad Air</span>
+                <span class="text-[10px] font-bold text-zetaGlow uppercase tracking-wider">Proxy</span>
                 <span id="llmTestStatus_deviceIpad" class="text-[9px] text-slate-500">Not tested</span>
               </div>
-              <input type="text" id="llmUrl_deviceIpad" placeholder="http://127.0.0.1:8080/v1" class="w-full bg-zetaInput border border-zetaBorder rounded px-2 py-1.5 text-[11px] text-white focus:border-zetaAccent" />
-              <input type="text" id="llmModel_deviceIpad" placeholder="stheno-8b-q3_k_m" class="w-full bg-zetaInput border border-zetaBorder rounded px-2 py-1.5 text-[11px] text-white focus:border-zetaAccent" />
-              <input type="password" autocomplete="off" id="llmApiKey_deviceIpad" placeholder="API key (optional)" class="w-full bg-zetaInput border border-zetaBorder rounded px-2 py-1.5 text-[11px] text-white focus:border-zetaAccent" />
+              <input type="text" id="llmUrl_deviceIpad" placeholder="https://openrouter.ai/api/v1" class="w-full bg-zetaInput border border-zetaBorder rounded px-2 py-1.5 text-[11px] text-white focus:border-zetaAccent" />
+              <input type="text" id="llmModel_deviceIpad" placeholder="deepseek/deepseek-v4.1-flash" class="w-full bg-zetaInput border border-zetaBorder rounded px-2 py-1.5 text-[11px] text-white focus:border-zetaAccent" />
+              <input type="password" autocomplete="off" id="llmApiKey_deviceIpad" placeholder="API key (OpenRouter sk-or-...)" class="w-full bg-zetaInput border border-zetaBorder rounded px-2 py-1.5 text-[11px] text-white focus:border-zetaAccent" />
               <div class="flex items-center gap-1.5">
-                <input type="number" id="llmContextCap_deviceIpad" min="512" max="32000" step="256" class="w-full bg-zetaInput border border-zetaBorder rounded px-2 py-1.5 text-[11px] text-white focus:border-zetaAccent" />
+                <input type="number" id="llmContextCap_deviceIpad" min="512" max="1000000" step="256" class="w-full bg-zetaInput border border-zetaBorder rounded px-2 py-1.5 text-[11px] text-white focus:border-zetaAccent" />
                 <span class="text-[9px] text-slate-500 shrink-0">tok cap</span>
               </div>
               <div class="flex items-center gap-1.5">
@@ -1765,10 +1765,10 @@
                 <p class="text-slate-500">The Verify button performs a real <code>/v1/chat/completions</code> request with the API key attached, not just a port check. Expect roughly 3-4 tokens/sec on this CPU-only tier — noticeably slower than a GPU, but usable for turn-based RP and free indefinitely.</p>
               </div>
               <div>
-                <p class="font-semibold text-slate-300">📱 On-Device (iPad Air) — fully local</p>
-                <p>The iPad profile still expects a local GGUF runner on the device itself (an llama.cpp-server style app) at <code>http://127.0.0.1:8080/v1</code>. Note that when ZetaForge is served over HTTPS, browsers may block requests to plain <code>http://</code> localhost — the Oracle Cloud profile's HTTPS endpoint avoids that problem entirely, which is why it's the better default when a local GGUF app isn't installed.</p>
+                <p class="font-semibold text-slate-300">🌐 Proxy — OpenRouter or any hosted API</p>
+                <p>Point this at any OpenAI-compatible hosted service. For OpenRouter use the base URL <code>https://openrouter.ai/api/v1</code> (not the full <code>/chat/completions</code> path, ZetaForge adds that itself), a model ID such as <code>deepseek/deepseek-v4.1-flash</code>, and your <code>sk-or-</code> key. This tier is billed per token by the provider. The key is stored in this browser only, like the Gemini key. Verify checks the exact model ID you typed.</p>
               </div>
-              <p class="text-slate-500">⚡ Smart Auto-Routing pings the Workstation profile first, then Oracle Cloud (or the iPad profile on a tablet-class device), then falls back to Gemini. Each profile now has its own ping budget (the "ping ms" field) — a cloud VM legitimately needs longer than a LAN box, and too small a value makes a working server look offline.</p>
+              <p class="text-slate-500">⚡ Smart Auto-Routing pings the Workstation profile first, then Oracle Cloud, then the Proxy profile (only if it has an API key), then falls back to Gemini. Each profile now has its own ping budget (the "ping ms" field) — a cloud VM legitimately needs longer than a LAN box, and too small a value makes a working server look offline.</p>
             </div>
           </details>
         </div>
@@ -2303,7 +2303,7 @@ Me: &quot;Glad you made it.&quot;" class="w-full bg-zetaInput border border-zeta
             <option value="gemini">☁️ Cloud (Gemini) — Default</option>
             <option value="workstation">💻 Workstation (Laptop) — Magnum 12B v2</option>
             <option value="deviceIphone">☁️ Oracle Cloud — Stheno 8B Q4_K_M</option>
-            <option value="deviceIpad">📱 On-Device (iPad Air) — Stheno 8B Q3_K_M</option>
+            <option value="deviceIpad">🌐 Proxy — OpenRouter / hosted API</option>
             <option value="auto">⚡ Smart Auto-Routing (Laptop → Device → Cloud)</option>
           </select>
         </div>
@@ -2430,7 +2430,7 @@ Me: &quot;Glad you made it.&quot;" class="w-full bg-zetaInput border border-zeta
     //
     // LLM ROUTING (four tiers + auto)
     //   Gemini (cloud), Workstation (LAN LLM server), Oracle Cloud
-    //   (always-on free ARM VM running llama.cpp), iPad (on-device). appState.llmProfile
+    //   (always-on free ARM VM running llama.cpp), Proxy (OpenRouter or any hosted API). appState.llmProfile
     //   selects which; resolveActiveEndpoint() implements 'auto' by pinging
     //   Workstation, then the current device's profile, falling back to Gemini.
     //   callGeminiApi() is the main story-generation call; every OTHER direct
@@ -3053,7 +3053,10 @@ Me: &quot;Glad you made it.&quot;" class="w-full bg-zetaInput border border-zeta
       // answer -- see resolveWorkstationUrl().
       workstation: { label: 'Workstation (Laptop)', url: 'http://192.168.1.45:1234/v1', fallbackUrl: WORKSTATION_FALLBACK_URL, model: 'magnum-v2-12b', contextCap: 8192, pingMs: 2500, apiKey: '' },
       deviceIphone: { label: 'Oracle Cloud (Stheno 8B)', url: 'https://147-224-186-96.sslip.io/v1', model: 'stheno-v3.2', contextCap: 8192, pingMs: 4000, apiKey: '' },
-      deviceIpad: { label: 'On-Device (iPad Air)', url: 'http://127.0.0.1:8080/v1', model: 'llama-3.1-8b-stheno-v3.4.Q3_K_M', contextCap: 4096, pingMs: 600, apiKey: '' }
+      // 'deviceIpad' is the saved-state key of the Proxy profile (it used to be the
+      // on-device iPad runner). The key stays so existing saved settings keep loading.
+      // Proxy = any hosted OpenAI-compatible API, OpenRouter by default.
+      deviceIpad: { label: 'Proxy (OpenRouter)', url: 'https://openrouter.ai/api/v1', model: 'deepseek/deepseek-v4.1-flash', contextCap: 32000, pingMs: 4000, apiKey: '' }
     };
     // Ping budget is per-profile: a LAN box answers in tens of ms, but a
     // Cloudflare-tunnelled or VPS endpoint routinely needs a second or more and
@@ -3070,7 +3073,7 @@ Me: &quot;Glad you made it.&quot;" class="w-full bg-zetaInput border border-zeta
     let lastTurnEngine = null;
     let currentLlmConnection = {state:'unknown',profileKey:'gemini',label:'Google Gemini',model:''};
     // Short display name for a profile key. Unknown keys give 'LLM'.
-    function llmProfileLabel(k){return ({gemini:'Google Gemini',workstation:'Laptop',deviceIphone:'Oracle Cloud',deviceIpad:'iPad',auto:'Smart Auto-Routing'})[k]||'LLM';}
+    function llmProfileLabel(k){return ({gemini:'Google Gemini',workstation:'Laptop',deviceIphone:'Oracle Cloud',deviceIpad:'Proxy',auto:'Smart Auto-Routing'})[k]||'LLM';}
     // Records the verified state of the LLM link ('unknown', 'checking', 'connected' or
     // 'offline') for a profile, then redraws the bottom-bar graphic. extra may carry label, model and detail.
     function setCurrentLlmConnection(state,profileKey,extra={}){currentLlmConnection={state,profileKey:profileKey||'gemini',label:extra.label||llmProfileLabel(profileKey),model:extra.model||'',detail:extra.detail||''};renderLlmConnectionGraphic();}
@@ -3398,7 +3401,7 @@ Me: &quot;Glad you made it.&quot;" class="w-full bg-zetaInput border border-zeta
       if (!appState.ttsEnabled) setBootProgress(82, 'Voice acting is off — skipping TTS download.');
       // Verify whichever LLM profile is actually active — for Gemini this is
       // just an API-key presence check (no network call); for Workstation/
-      // Oracle Cloud/iPad/Auto it pings the endpoint and runs a real
+      // Oracle Cloud/Proxy/Auto it pings the endpoint and runs a real
       // inference test. Deliberately not awaited: boot should never block on
       // a remote server that may not even be running yet. Called silently
       // (verifyActiveLlmFromDrawer's silent=true suppresses its usual result
@@ -3625,7 +3628,7 @@ Me: &quot;Glad you made it.&quot;" class="w-full bg-zetaInput border border-zeta
         const existing = appState.llmProfiles[key] || {};
         appState.llmProfiles[key] = {
           label: def.label,
-          url: typeof existing.url === 'string' ? existing.url : def.url,
+          url: typeof existing.url === 'string' ? normalizeLlmBaseUrl(existing.url) : def.url,
           model: typeof existing.model === 'string' && existing.model ? existing.model : def.model,
           contextCap: Number.isFinite(Number(existing.contextCap)) && Number(existing.contextCap) > 0 ? Number(existing.contextCap) : def.contextCap,
           pingMs: Number.isFinite(Number(existing.pingMs)) && Number(existing.pingMs) > 0 ? Number(existing.pingMs) : def.pingMs,
@@ -3633,6 +3636,12 @@ Me: &quot;Glad you made it.&quot;" class="w-full bg-zetaInput border border-zeta
         };
         if (key === 'workstation') appState.llmProfiles[key].fallbackUrl = (typeof existing.fallbackUrl === 'string' && existing.fallbackUrl.trim()) ? existing.fallbackUrl.trim() : WORKSTATION_FALLBACK_URL;
       });
+      // The old on-device iPad profile became the Proxy profile. If it was never
+      // customised (still the old iPad defaults, no key), give it the new defaults.
+      { const px = appState.llmProfiles.deviceIpad;
+        if (px && !px.apiKey && px.url === 'http://127.0.0.1:8080/v1' && /stheno/i.test(px.model || '')) {
+          appState.llmProfiles.deviceIpad = { ...LLM_PROFILE_DEFAULTS.deviceIpad };
+        } }
       if (!Number.isFinite(Number(appState.localTurnsServed))) appState.localTurnsServed = 0;
 
       ensureActiveScenario();
@@ -4398,11 +4407,11 @@ Me: &quot;Glad you made it.&quot;" class="w-full bg-zetaInput border border-zeta
     // Copies appState (profile, API key, model and each local profile's settings) into the drawer fields.
     function syncLlmDrawer(){const p=appState.llmProfile||'gemini';const e=document.getElementById('llmDrawerProfileSelect');if(e)e.value=p;const k=document.getElementById('llmDrawerApiKey');if(k)k.value=appState.apiKey||'';const m=document.getElementById('llmDrawerModel');if(m)m.value=appState.model||MODEL_ROUTINE_DEFAULT;['workstation','deviceIphone','deviceIpad'].forEach(x=>{const c=appState.llmProfiles?.[x]||LLM_PROFILE_DEFAULTS[x];[['Url',c.url],['Model',c.model],['Context',c.contextCap],['Ping',c.pingMs],['Key',c.apiKey]].forEach(([n,v])=>{const z=document.getElementById(`llmDrawer${n}_${x}`);if(z)z.value=v||'';});if(x==='workstation'){const fb=document.getElementById('llmDrawerFallbackUrl_workstation');if(fb)fb.value=c.fallbackUrl||WORKSTATION_FALLBACK_URL;}});onLlmDrawerProfileChange(p);renderLlmConnectionGraphic();}
     // Shows the one-line hint for the chosen profile under the profile dropdown.
-    function onLlmDrawerProfileChange(v){const h=document.getElementById('llmDrawerProfileHint');if(h)h.textContent=({gemini:'Routine turns use Gemini.',workstation:'Routine turns use the laptop — LAN first, then the fallback URL if set. No Gemini fallback.',deviceIphone:'Routine turns use Oracle Cloud Stheno. No Gemini fallback.',deviceIpad:'Routine turns use iPad Stheno. No Gemini fallback.',auto:'Smart Auto-Routing may fall back to Gemini.'})[v]||'';}
+    function onLlmDrawerProfileChange(v){const h=document.getElementById('llmDrawerProfileHint');if(h)h.textContent=({gemini:'Routine turns use Gemini.',workstation:'Routine turns use the laptop — LAN first, then the fallback URL if set. No Gemini fallback.',deviceIphone:'Routine turns use Oracle Cloud Stheno. No Gemini fallback.',deviceIpad:'Routine turns use the Proxy (OpenRouter or any hosted OpenAI-style API). Paid per token. No Gemini fallback.',auto:'Smart Auto-Routing may fall back to Gemini.'})[v]||'';}
     // Save button. Reads the drawer fields back into appState (blank or invalid
     // values fall back to LLM_PROFILE_DEFAULTS), clears the route caches, saves,
     // verifies the chosen endpoint and closes the drawer.
-    async function saveLlmDrawer(){appState.apiKey=(document.getElementById('llmDrawerApiKey')?.value||'').trim();appState.model=document.getElementById('llmDrawerModel')?.value||MODEL_ROUTINE_DEFAULT;appState.llmProfile=document.getElementById('llmDrawerProfileSelect')?.value||'gemini';if(!appState.llmProfiles)appState.llmProfiles=JSON.parse(JSON.stringify(LLM_PROFILE_DEFAULTS));['workstation','deviceIphone','deviceIpad'].forEach(x=>{const d=LLM_PROFILE_DEFAULTS[x],u=(document.getElementById(`llmDrawerUrl_${x}`)?.value||'').trim(),m=(document.getElementById(`llmDrawerModel_${x}`)?.value||'').trim(),c=parseInt(document.getElementById(`llmDrawerContext_${x}`)?.value,10),g=parseInt(document.getElementById(`llmDrawerPing_${x}`)?.value,10),k=(document.getElementById(`llmDrawerKey_${x}`)?.value||'').trim();appState.llmProfiles[x]={label:d.label,url:u||d.url,model:m||d.model,contextCap:Number.isFinite(c)&&c>0?c:d.contextCap,pingMs:Number.isFinite(g)&&g>0?g:d.pingMs,apiKey:k};if(x==='workstation')appState.llmProfiles[x].fallbackUrl=(document.getElementById('llmDrawerFallbackUrl_workstation')?.value||'').trim()||WORKSTATION_FALLBACK_URL;});autoRouteCache={result:null,expiresAt:0};workstationUrlCache={url:null,expiresAt:0};await saveState();syncModalForm();if(appState.llmProfile==='gemini')setCurrentLlmConnection('connected','gemini',{label:'Google Gemini',model:appState.model});else await verifyActiveLlmFromDrawer(true);toggleLlmConnectionDrawer(false);}
+    async function saveLlmDrawer(){appState.apiKey=(document.getElementById('llmDrawerApiKey')?.value||'').trim();appState.model=document.getElementById('llmDrawerModel')?.value||MODEL_ROUTINE_DEFAULT;appState.llmProfile=document.getElementById('llmDrawerProfileSelect')?.value||'gemini';if(!appState.llmProfiles)appState.llmProfiles=JSON.parse(JSON.stringify(LLM_PROFILE_DEFAULTS));['workstation','deviceIphone','deviceIpad'].forEach(x=>{const d=LLM_PROFILE_DEFAULTS[x],u=normalizeLlmBaseUrl(document.getElementById(`llmDrawerUrl_${x}`)?.value||''),m=(document.getElementById(`llmDrawerModel_${x}`)?.value||'').trim(),c=parseInt(document.getElementById(`llmDrawerContext_${x}`)?.value,10),g=parseInt(document.getElementById(`llmDrawerPing_${x}`)?.value,10),k=(document.getElementById(`llmDrawerKey_${x}`)?.value||'').trim();appState.llmProfiles[x]={label:d.label,url:u||d.url,model:m||d.model,contextCap:Number.isFinite(c)&&c>0?c:d.contextCap,pingMs:Number.isFinite(g)&&g>0?g:d.pingMs,apiKey:k};if(x==='workstation')appState.llmProfiles[x].fallbackUrl=(document.getElementById('llmDrawerFallbackUrl_workstation')?.value||'').trim()||WORKSTATION_FALLBACK_URL;});autoRouteCache={result:null,expiresAt:0};workstationUrlCache={url:null,expiresAt:0};await saveState();syncModalForm();if(appState.llmProfile==='gemini')setCurrentLlmConnection('connected','gemini',{label:'Google Gemini',model:appState.model});else await verifyActiveLlmFromDrawer(true);toggleLlmConnectionDrawer(false);}
     // Checks the selected profile. Gemini only needs a key. Local profiles get a
     // ping plus a real inference test. 'auto' first resolves the endpoint it would pick.
     // silent=true skips the result popup (used at boot). Returns true when connected.
@@ -4448,7 +4457,7 @@ ${r.error||r.stage||'Verification failed.'}`,r.ok?'LLM Connected':'LLM Not Conne
       const apiKey=(document.getElementById(`llmDrawerKey_${profileKey}`)?.value||cfg.apiKey||'').trim();
       const statusEl=document.getElementById(`llmDrawerTestStatus_${profileKey}`);
       if(statusEl){statusEl.innerText='Verifying…';statusEl.className='text-[9px] text-amber-400';}
-      let result=await verifyLocalEndpoint(url,model,profileKey==='deviceIphone'?20000:10000,apiKey);
+      let result=await verifyLocalEndpoint(normalizeLlmBaseUrl(url),model,(profileKey==='deviceIphone'||profileKey==='deviceIpad')?20000:10000,apiKey);
       let usedFallback=false;
       // Same LAN-then-tunnel-fallback story as testLocalEndpoint (the Setup
       // modal's twin of this button) -- only relevant for Workstation.
@@ -7735,7 +7744,7 @@ CRITICAL RULES:
             const localRes = await fetch(`${suggestEndpointInfo.url.replace(/\/+$/,'')}/chat/completions`, {
               method: 'POST', headers: localRequestHeaders({ 'Content-Type': 'application/json' }, suggestEndpointInfo.apiKey),
               body: JSON.stringify({
-                model: suggestEndpointInfo.model || 'local-model',
+                model: suggestEndpointInfo.model || 'local-model', ...hostedBodyExtras(suggestEndpointInfo.url, suggestEndpointInfo.apiKey),
                 messages: [{ role: 'user', content: promptPayload.contents[0].parts[0].text + '\n\nRespond with ONLY a JSON array of 3 strings. No prose, no code fences.' }],
                 temperature: 0.85, max_tokens: 650, stream: false
               })
@@ -8032,7 +8041,7 @@ Rewrite the draft now. Output only the rewritten message itself, with no introdu
               method: 'POST',
               headers: localRequestHeaders({ 'Content-Type': 'application/json' }, endpointInfo.apiKey),
               body: JSON.stringify({
-                model: endpointInfo.model || 'local-model',
+                model: endpointInfo.model || 'local-model', ...hostedBodyExtras(endpointInfo.url, endpointInfo.apiKey),
                 messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
                 temperature: 0.85, max_tokens: 600, stream: false
               })
@@ -8478,7 +8487,7 @@ OUTPUT FORMAT: Return ONLY a valid JSON object matching this schema:
             const localRes=await fetch(`${maintEndpointInfo.url.replace(/\/+$/,'')}/chat/completions`,{
               method:'POST',
               headers: localRequestHeaders({'Content-Type':'application/json'}, maintEndpointInfo.apiKey),
-              body: JSON.stringify({ model: maintEndpointInfo.model || 'local-model', messages:[{role:'user',content: prompt + '\n\nRespond with ONLY the JSON object described above. No prose, no code fences.'}], temperature:.18, max_tokens:1400, stream:false })
+              body: JSON.stringify({ model: maintEndpointInfo.model || 'local-model', ...hostedBodyExtras(maintEndpointInfo.url, maintEndpointInfo.apiKey), messages:[{role:'user',content: prompt + '\n\nRespond with ONLY the JSON object described above. No prose, no code fences.'}], temperature:.18, max_tokens:1400, stream:false })
             });
             if(localRes.ok){
               const localData=await localRes.json();
@@ -9244,7 +9253,7 @@ OUTPUT FORMAT: Return ONLY a valid JSON object matching this schema:
               method: 'POST',
               headers: localRequestHeaders({ 'Content-Type': 'application/json' }, ep.apiKey),
               body: JSON.stringify({
-                model: ep.model || 'local-model',
+                model: ep.model || 'local-model', ...hostedBodyExtras(ep.url, ep.apiKey),
                 messages: [
                   { role: 'system', content: system },
                   { role: 'user', content: prompt + (attempt ? '\n\nYour previous reply was not valid JSON. Reply again with ONLY the JSON object.' : '') }
@@ -14546,7 +14555,7 @@ Respond with ONLY a JSON array, one object per character, no prose and no code f
       if (!appState.llmProfiles) appState.llmProfiles = JSON.parse(JSON.stringify(LLM_PROFILE_DEFAULTS));
       ['workstation','deviceIphone','deviceIpad'].forEach(key => {
         const def = LLM_PROFILE_DEFAULTS[key];
-        const urlVal = (document.getElementById(`llmUrl_${key}`)?.value || '').trim();
+        const urlVal = normalizeLlmBaseUrl(document.getElementById(`llmUrl_${key}`)?.value || '');
         const modelVal = (document.getElementById(`llmModel_${key}`)?.value || '').trim();
         const keyVal = (document.getElementById(`llmApiKey_${key}`)?.value || '').trim();
         const capVal = parseInt(document.getElementById(`llmContextCap_${key}`)?.value, 10);
@@ -17021,8 +17030,23 @@ Respond with ONLY a JSON array, one object per character, no prose and no code f
     // apiKey is optional and profile-specific — e.g. an Oracle Cloud llama-server
     // started with --api-key rejects requests with no Authorization header (401).
     // Local LAN runners (LM Studio, a bare llama.cpp server) typically ignore it.
+    function isHostedLlmKey(apiKey) { return /^sk-or-/i.test(String(apiKey || '').trim()); }
+    function isHostedLlmApi(url, apiKey) { return isHostedLlmKey(apiKey) || /^https?:\/\/([a-z0-9-]+\.)*openrouter\.ai(\/|$)/i.test(String(url || '').trim()); }
+    // Accepts a base URL or a pasted full endpoint: trims spaces, trailing
+    // slashes and a trailing /chat/completions, since the app adds that path itself.
+    function normalizeLlmBaseUrl(u) { return String(u || '').trim().replace(/\/+$/, '').replace(/\/chat\/completions$/i, '').replace(/\/+$/, ''); }
+    // Extra request fields for OpenRouter only. DeepSeek V4.x can run in a thinking
+    // mode whose reasoning tokens count against max_tokens and can leave the story
+    // reply empty or cut short, so turn it off. Other servers get nothing extra.
+    function hostedBodyExtras(url, apiKey) {
+      const onOpenRouter = isHostedLlmKey(apiKey) || /openrouter\.ai/i.test(String(url || ''));
+      return onOpenRouter ? { reasoning: { enabled: false } } : {};
+    }
     function localRequestHeaders(extra, apiKey) {
-      const headers = Object.assign({ 'ngrok-skip-browser-warning': 'true' }, extra || {});
+      // Hosted APIs (OpenRouter keys start with sk-or-) don't need the ngrok
+      // header, and a non-standard header on a cross-origin request only adds a
+      // CORS preflight that can fail. So leave it off for those.
+      const headers = Object.assign(isHostedLlmKey(apiKey) ? {} : { 'ngrok-skip-browser-warning': 'true' }, extra || {});
       if (apiKey) headers['Authorization'] = `Bearer ${apiKey}`;
       return headers;
     }
@@ -17073,8 +17097,12 @@ Respond with ONLY a JSON array, one object per character, no prose and no code f
         const modelsRes = await fetch(`${base}/models`, { headers: localRequestHeaders(null, apiKey), signal: AbortSignal.timeout(Math.min(timeoutMs, 8000)) });
         if (!modelsRes.ok) return { ok: false, stage: 'models', error: `GET /models returned HTTP ${modelsRes.status}${modelsRes.status === 401 ? ' (check the API key field)' : ''}.` };
         const modelsData = await modelsRes.json().catch(() => ({}));
-        const advertised = modelsData?.data?.[0]?.id || modelsData?.models?.[0]?.id || configuredModel || 'local-model';
-        const body = { model: advertised, messages: [{ role: 'user', content: 'Reply with exactly: ZetaForge connection OK' }], temperature: 0, max_tokens: 12, stream: false };
+        const listedIds = (modelsData?.data || modelsData?.models || []).map(m => m && m.id).filter(Boolean);
+        // A hosted catalog (OpenRouter) lists hundreds of models, so the first one is
+        // meaningless. Test the model the user typed. Local servers list what's loaded.
+        const useConfigured = configuredModel && (isHostedLlmApi(base, apiKey) || listedIds.includes(configuredModel));
+        const advertised = useConfigured ? configuredModel : (listedIds[0] || configuredModel || 'local-model');
+        const body = { model: advertised, ...hostedBodyExtras(base, apiKey), messages: [{ role: 'user', content: 'Reply with exactly: ZetaForge connection OK' }], temperature: 0, max_tokens: 12, stream: false };
         const chatRes = await fetch(`${base}/chat/completions`, { method: 'POST', headers: localRequestHeaders({ 'Content-Type': 'application/json' }, apiKey), body: JSON.stringify(body), signal: AbortSignal.timeout(timeoutMs) });
         if (!chatRes.ok) {
           const text = await chatRes.text().catch(() => '');
@@ -17105,18 +17133,17 @@ Respond with ONLY a JSON array, one object per character, no prose and no code f
         if (wsUrl) {
           result = { type: 'local', profileKey: 'workstation', url: wsUrl, model: ws.model, contextCap: ws.contextCap || 8192, label: ws.label, apiKey: ws.apiKey, autoFallbackAllowed: true };
         } else {
-          // navigator.maxTouchPoints + screen width distinguishes a touch
-          // tablet (iPad-class) from a touch phone (iPhone-class) so the
-          // correct conservative context cap is used automatically. Oracle
-          // Cloud (deviceIphone slot) works fine from either class, but the
-          // iPad's genuinely-on-device runner is preferred there when present.
-          const isTabletClass = navigator.maxTouchPoints > 1 && screen.width >= 768;
-          const deviceKey = isTabletClass ? 'deviceIpad' : 'deviceIphone';
-          const dp = appState.llmProfiles[deviceKey];
-          if (await pingLocalEndpoint(dp.url, profilePingMs(deviceKey), dp.apiKey)) {
-            result = { type: 'local', profileKey: deviceKey, url: dp.url, model: dp.model, contextCap: dp.contextCap || (isTabletClass ? 4096 : 8192), label: dp.label, apiKey: dp.apiKey, autoFallbackAllowed: true };
-          } else {
-            result = { type: 'gemini', contextCap: CONTEXT_TOKEN_CAP };
+          // Oracle Cloud first, then the Proxy (hosted, billed per token, so only
+          // used when it has an API key), then Gemini.
+          result = { type: 'gemini', contextCap: CONTEXT_TOKEN_CAP };
+          for (const deviceKey of ['deviceIphone', 'deviceIpad']) {
+            const dp = appState.llmProfiles[deviceKey];
+            if (!dp || !dp.url) continue;
+            if (deviceKey === 'deviceIpad' && !dp.apiKey) continue;
+            if (await pingLocalEndpoint(dp.url, profilePingMs(deviceKey), dp.apiKey)) {
+              result = { type: 'local', profileKey: deviceKey, url: dp.url, model: dp.model, contextCap: dp.contextCap || (deviceKey === 'deviceIpad' ? 32000 : 8192), label: dp.label, apiKey: dp.apiKey, autoFallbackAllowed: true };
+              break;
+            }
           }
         }
         autoRouteCache = { result, expiresAt: Date.now() + AUTO_ROUTE_CACHE_TTL_MS };
@@ -17445,7 +17472,7 @@ Respond with ONLY a JSON array, one object per character, no prose and no code f
       // stream: true lets us start generating each character's voice line as
       // soon as their block of text finishes arriving, instead of waiting
       // for the whole reply -- see consumeLocalLLMStream/makeIncrementalVnPrewarmer.
-      const body = { model: endpointInfo.model || 'local-model', messages, temperature: appState.temperature || 0.85, max_tokens: localMaxOutputTokens, stream: true };
+      const body = { model: endpointInfo.model || 'local-model', ...hostedBodyExtras(endpointInfo.url, endpointInfo.apiKey), messages, temperature: appState.temperature || 0.85, max_tokens: localMaxOutputTokens, stream: true };
       const jobKey = endpointInfo.profileKey || base;
       let lastError;
       for (let attempt = 0; attempt <= API_RETRY_LIMIT; attempt++) {
@@ -17471,7 +17498,7 @@ Respond with ONLY a JSON array, one object per character, no prose and no code f
 
           let rawOutput;
           let jobId = null;
-          if (!localJobUnsupported.has(jobKey)) {
+          if (!localJobUnsupported.has(jobKey) && !isHostedLlmApi(base, endpointInfo.apiKey)) {
             try {
               jobId = await startLocalJob(base, body, endpointInfo.apiKey);
             } catch (e) {
@@ -17580,7 +17607,7 @@ Respond with ONLY a JSON array, one object per character, no prose and no code f
       const apiKey = (keyInput?.value || cfg.apiKey || '').trim();
       const statusEl = document.getElementById(`llmTestStatus_${profileKey}`);
       if (statusEl) { statusEl.innerText = 'Verifying…'; statusEl.className = 'text-[9px] text-amber-400'; }
-      let result = await verifyLocalEndpoint(url, model, profileKey === 'deviceIphone' ? 20000 : 10000, apiKey);
+      let result = await verifyLocalEndpoint(normalizeLlmBaseUrl(url), model, (profileKey === 'deviceIphone' || profileKey === 'deviceIpad') ? 20000 : 10000, apiKey);
       let usedFallback = false;
       // Workstation is the one profile with a second address (a public
       // tunnel, e.g. ngrok) for when the phone isn't on the laptop's WiFi --
@@ -17612,8 +17639,8 @@ Respond with ONLY a JSON array, one object per character, no prose and no code f
         gemini: 'Routine story turns use the Gemini API (default).',
         workstation: 'Routine turns are sent to the Workstation (Laptop) endpoint below — tries the LAN address first, then the fallback URL if set.',
         deviceIphone: 'Routine turns are sent to the Oracle Cloud endpoint below.',
-        deviceIpad: 'Routine turns are sent to the On-Device (iPad Air) endpoint below.',
-        auto: '⚡ Smart Auto-Routing: pings Workstation first, then Oracle Cloud/iPad, then falls back to Gemini if both are offline. Re-checked every ~20s.'
+        deviceIpad: 'Routine turns are sent to the Proxy endpoint below (OpenRouter or any hosted OpenAI-style API).',
+        auto: '⚡ Smart Auto-Routing: pings Workstation first, then Oracle Cloud, then the Proxy (if it has a key), then falls back to Gemini if all are offline. Re-checked every ~20s.'
       };
       hint.innerText = map[value] || '';
     }
@@ -18469,7 +18496,7 @@ TASK: Return a JSON object with:
           const res = await fetch(`${info.url.replace(/\/+$/, '')}/chat/completions`, {
             method: 'POST',
             headers: localRequestHeaders({ 'Content-Type': 'application/json' }, info.apiKey),
-            body: JSON.stringify({ model: info.model || 'local-model', messages: [{ role: 'user', content: prompt + '\n\nRespond with ONLY the JSON object described above. No prose, no code fences.' }], temperature: 0.15, max_tokens: maxTokens, stream: false })
+            body: JSON.stringify({ model: info.model || 'local-model', ...hostedBodyExtras(info.url, info.apiKey), messages: [{ role: 'user', content: prompt + '\n\nRespond with ONLY the JSON object described above. No prose, no code fences.' }], temperature: 0.15, max_tokens: maxTokens, stream: false })
           });
           if (res.ok) {
             const data = await res.json();
@@ -18773,7 +18800,7 @@ REQUIREMENTS:
           const scenePromptModel = MODEL_ROUTINE_DEFAULT;
           // Writing the short descriptive image prompt is a low-stakes text
           // task, same as reply suggestions -- try whichever LLM is actively
-          // configured (Workstation/Oracle/iPad/Auto) first, entirely text-
+          // configured (Workstation/Oracle/Proxy/Auto) first, entirely text-
           // only (a plain local chat/completions endpoint can't take the
           // character reference photos), and only fall back to Gemini's
           // multimodal call below (which CAN use those photos) when no local
@@ -18787,7 +18814,7 @@ REQUIREMENTS:
                 method: 'POST',
                 headers: localRequestHeaders({ 'Content-Type': 'application/json' }, scenePromptEndpointInfo.apiKey),
                 body: JSON.stringify({
-                  model: scenePromptEndpointInfo.model || 'local-model',
+                  model: scenePromptEndpointInfo.model || 'local-model', ...hostedBodyExtras(scenePromptEndpointInfo.url, scenePromptEndpointInfo.apiKey),
                   messages: [{ role: 'user', content: promptText }],
                   temperature: 0.65, max_tokens: 140, stream: false
                 })
