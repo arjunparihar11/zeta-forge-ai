@@ -1,6 +1,6 @@
 # ZetaForge AI
 
-ZetaForge AI is a single page interactive story engine. It joins AI roleplay with a visual novel stage. Everything runs in the browser and saves to IndexedDB. Story turns, images and voices come from Google Gemini, from models you host yourself or from both, with automatic fallback between them. The design takes cues from the Zeta roleplay app.
+ZetaForge AI is a single-page interactive story engine. It joins AI roleplay with a visual novel stage. Everything runs in the browser and saves to IndexedDB. Story turns, images and voices come from Google Gemini, from models you host yourself or from both, with automatic fallback between them. The design takes cues from the Zeta roleplay app.
 
 The whole app is one file, `index.html`. Tailwind and `marked` load from a CDN. There is no build step.
 
@@ -39,6 +39,11 @@ The whole app is one file, `index.html`. Tailwind and `marked` load from a CDN. 
 | **Lorebook and Codex** | Entries are grouped as world, location, object or character. Keywords decide when an entry is sent to the model. Entries can be secret, built from templates, bulk imported or auto tagged. A token meter and a prompt preview show what will be sent. |
 | **Locations** | A location picker with travel times. The current place shows in the top bar. |
 | **Character schedules** | Characters can have a routine so the story knows who is likely to be where. |
+| **Relationship graph** | Only pairs that have a relationship get a line, and each line shows the 1 to 3 word label. Tap a name to focus on that character: everyone else fades and that character's lines show, including empty "+ Add" ones. Open profile and Clear buttons sit above the graph. "Show empty links" brings back the empty lines for every pair. Tap a line to edit it. |
+| **Short relationship labels** | In a character's profile, each relationship shows a 1 to 3 word label next to the name, such as "Childhood best friend". Tap the row to read the full text. The label is cut from the first part of the text, with no model call. |
+| **Story locations** | The story outranks the routine. A character who speaks is with you. A character named in narration beside a place from your Codex locations is at that place. Anyone not seen for a few messages is left behind when the scene moves. A manual whereabouts note still wins, and a character's page has a Release button to go back to their routine. This is off when the AI tracker setting is Off. |
+| **End-of-chapter prompt** | If a plot point is set to "Start at Chapter #", the AI is told what that chapter is planned around and can flag when it has all played out. You then see a small card with End chapter or Not yet. Not yet waits 20 more turns before it asks again. The AI never ends a chapter on its own, and a chapter under 12 turns is never offered. Setup has a switch to turn it off. |
+| **Chapter-end character updates** | When a chapter ends, the AI can propose a few lasting changes: a new scar in the look, a shift in personality, or a stat line such as species or moves (an evolution or a newly learned move). It runs only when the chapter text mentions something that could qualify, and proposes at most 5 changes with 3 per character. By default you get a checklist and tick what to keep. Setup lets you switch to automatic or off. A character's page has an Undo link for the latest update. Each character also has an optional Stats and abilities field that is sent to the AI every turn. |
 | **Model driven tracker updates** | The model can report scene changes in a short tag that moves the clock, place and weather. |
 | **Plot arcs** | Track long threads per scenario so the model keeps them in view. |
 | **Chapter Chronicle** | Chapters archive when the token limit is reached. Each gets a summary and per character arc notes. Archiving can be undone from the panel or from the chapter divider in the story. |
@@ -48,7 +53,7 @@ The whole app is one file, `index.html`. Tailwind and `marked` load from a CDN. 
 
 | Feature | Description |
 | :--- | :--- |
-| **Multi-LLM routing** | Send turns to Gemini or to a self-hosted model on a workstation, Oracle Cloud or an iPad. Smart Auto-Routing tries each in order and uses the first that answers. |
+| **Multi-LLM routing** | Send turns to Gemini or to a self-hosted model on a workstation or Oracle Cloud, or to a hosted API through the Proxy profile. Smart Auto-Routing tries each in order and uses the first that answers. |
 | **Streamed turns** | Gemini and local turns stream in. Each character's line starts voice generation as soon as that line finishes. |
 | **Suggest menu** | Reply suggestions, an Enhance option that rewrites your draft in place and a Create option for new ideas. Suggestions try the local model first and use Gemini only when a key is set. |
 | **Visualize** | Draw the current scene from character reference photos and story context, with the same engine choices as portraits. |
@@ -83,7 +88,7 @@ The whole app is one file, `index.html`. Tailwind and `marked` load from a CDN. 
 
 ZetaForge works with only a Gemini API key. Every generation step can instead run on models you host, with Gemini kept as a fallback or left out.
 
-- **LLM profiles** (Setup, then Routine Chat Inference): Workstation (Laptop), Oracle Cloud and iPad Air. Each has a URL, model name, optional key, context cap and ping target. A fourth choice, Smart Auto-Routing, pings them all and uses the first that responds. The Workstation profile accepts a LAN address and a Fallback URL such as a tunnel. Browsers block plain `http://` requests from an HTTPS page, so a LAN address only works when ZetaForge itself is opened over HTTP or from a local file. Use an HTTPS tunnel as the Fallback URL for everything else.
+- **LLM profiles** (Setup, then Routine Chat Inference): Workstation (Laptop), Oracle Cloud and Proxy. Each has a URL, model name, optional key, context cap and ping target. A fourth choice, Smart Auto-Routing, pings Workstation, then Oracle Cloud, then the Proxy (only when it has a key) and uses the first that responds. The Workstation profile accepts a LAN address and a Fallback URL such as a tunnel. Browsers block plain `http://` requests from an HTTPS page, so a LAN address only works when ZetaForge itself is opened over HTTP or from a local file. Use an HTTPS tunnel as the Fallback URL for everything else.
 - **Companion scripts** (run on the machine that hosts your model):
   - `start_chatterbox_server.py` runs Chatterbox TTS with voice cloning.
   - `start_image_fallback_server.py` wraps a local SD1.5 and LCM-LoRA (MeinaMix) pipeline for image generation.
@@ -124,7 +129,7 @@ ZetaForge AI (index.html)
 │   └── Long-term memory (raw archive, recaps, lore, selective context)
 │
 ├── AI integration (Gemini and local endpoints)
-│   ├── Endpoint resolver (Gemini, Workstation, Oracle, iPad, Smart Auto-Routing)
+│   ├── Endpoint resolver (Gemini, Workstation, Oracle, Proxy, Smart Auto-Routing)
 │   ├── System prompt builder and context cache manager
 │   ├── Call layer (retry, backoff and streaming, no retry on client errors)
 │   ├── Scenario builder (Zeta link import and AI generation)
@@ -149,10 +154,6 @@ With no local data, ZetaForge starts a scenario named **Simulation** with **Bob*
 
 ## Data and Privacy
 
-Story state, characters, generated images, lorebook entries and raw messages are stored in the browser. Use the JSON backup to move or restore a story. API keys for Gemini, Pixabay and Freesound, the Jamendo client ID and local endpoint keys sit in the app's local state, so treat them as secrets. 
+Story state, characters, generated images, lorebook entries and raw messages are stored in the browser. Use the JSON backup to move or restore a story. API keys for Gemini, Pixabay and Freesound, the Jamendo client ID and local endpoint keys sit in the app's local state, so treat them as secrets. A public tunnel URL is sensitive too, because anyone who has it can reach your model server.
 
 Two features contact outside services. The Zeta link import requests the public plot address (without the share code) from the site and from free page reader relays when direct reading is blocked. The app asks you to confirm once before the first relay request. The Pixabay, Jamendo and Freesound browsers send your search words to those services.
-
-## Deployment
-
-ZetaForge is a single `index.html` and can be deployed as is, for example to Render. Keep the branding files `zetaforge.svg` (top bar logo) and `zetaforge.png` (home screen icon) next to it. The `llm-icon-*.svg` files in the folder are not referenced by the page, which draws those icons inline, so they can be removed. The Python scripts, batch files and notebook run on your own machine or on Colab and are not served by the page.
