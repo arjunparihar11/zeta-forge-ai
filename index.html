@@ -19099,7 +19099,24 @@ ${getOutfitSystemInstruction(c)}`
 
         const artStylePreset = active.artStyle || 'Anime';
 
-        const promptText = `TASK: Generate a highly specific 16:9 cinematic illustration prompt based on this story scene and the characters' physical descriptions and attached reference photos.
+        // The local SDXL and TensorArt models never see the reference photos and have never heard of the
+        // characters, so a sentence like "Madison seated at a desk" gives them nothing to draw her from. For
+        // those engines the prompt writer is asked for a keyword list that spells out hair, eyes and outfit.
+        const tagScenePrompt = isTagImageEngine(sceneEngine);
+        const sceneRequirements = tagScenePrompt ? `REQUIREMENTS:
+1. Write a comma-separated tag list for an anime image model, not sentences. Use 45 to 55 words at most, because the model ignores anything after about 75 tokens.
+2. Start with the head count, such as 1girl, 1boy, 2girls or 1girl, 1boy. Show at most two focal characters.
+3. For EACH visible character write the exact hair colour and length, eye colour, one or two distinctive features and the outfit, taken from the Visual Profile text above. The image model has never heard of these characters, so never describe someone by name alone, and do not write their names.
+4. Then give the pose or action, the expression, the setting and the lighting.
+5. No camera terms, no aspect ratio and no art style words.
+6. Output ONLY the tags.` : `REQUIREMENTS:
+1. Reference the exact hair, facial features, attire, and expressions of the focal characters currently in the scene.
+2. Specify exact physical positioning (e.g. who is sitting on the couch, leaning on the doorframe, holding a mug, etc.).
+3. Include cinematic lighting, atmospheric color palette, depth of field, adhering to ${artStylePreset}.
+4. Keep the output prompt concise (35-50 words), high quality.
+5. Output ONLY the descriptive prompt text.`;
+
+        const promptText = `TASK: Generate a highly specific ${tagScenePrompt ? 'image tag list' : '16:9 cinematic illustration prompt'} based on this story scene and the characters' physical descriptions and attached reference photos.
 
 [SETTING & AESTHETIC]: ${active.title} - ${active.setting || 'Dramatic narrative environment'}${active.aesthetic ? '. ' + active.aesthetic : ''}
 [ART STYLE PRESET]: ${artStylePreset}
@@ -19113,12 +19130,7 @@ ${castVisualProfiles}
 [RECENT SCENE EVENTS & POSES]:
 ${recentDialogue}
 
-REQUIREMENTS:
-1. Reference the exact hair, facial features, attire, and expressions of the focal characters currently in the scene.
-2. Specify exact physical positioning (e.g. who is sitting on the couch, leaning on the doorframe, holding a mug, etc.).
-3. Include cinematic lighting, atmospheric color palette, depth of field, adhering to ${artStylePreset}.
-4. Keep the output prompt concise (35-50 words), high quality.
-5. Output ONLY the descriptive prompt text.`;
+${sceneRequirements}`;
 
         promptParts.push({ text: promptText });
 
@@ -19131,7 +19143,7 @@ REQUIREMENTS:
           safetySettings: buildSafetySettings()
         };
 
-        const scenePromptFingerprint = JSON.stringify({scenario:active.id,chapter:active.currentChapter,artStyle:artStylePreset,recent:recentDialogue,cast:castVisualProfiles});
+        const scenePromptFingerprint = JSON.stringify({scenario:active.id,chapter:active.currentChapter,artStyle:artStylePreset,recent:recentDialogue,cast:castVisualProfiles,tags:tagScenePrompt});
         let visualPrompt = '';
         if (scenePromptCacheState.fingerprint === scenePromptFingerprint && scenePromptCacheState.prompt && Date.now() - scenePromptCacheState.createdAt < 10 * 60 * 1000) {
           visualPrompt = scenePromptCacheState.prompt;
