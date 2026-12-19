@@ -11,7 +11,7 @@ The whole app is one file, `index.html`. Tailwind and `marked` load from a CDN. 
 | Feature | Description |
 | :--- | :--- |
 | **Scenario management** | Create, switch, rename and delete story timelines. Each has its own cast, lore, calendar and message history. |
-| **Recreate from a Zeta link** | Paste a zeta-ai.io plot link in the New Scenario drawer. ZetaForge reads the page, then the LLM you picked writes your own version with a persona, cast, outfits, lorebook, locations, start time, weather, calendar and relationships. If the page cannot be read automatically you can paste its text instead. |
+| **Recreate from a Zeta or JanitorAI link** | Paste a zeta-ai.io plot link or a janitorai.com character link in the New Scenario drawer. ZetaForge reads the page, then the LLM you picked writes your own version with a persona, cast, outfits, lorebook, locations, start time, weather, calendar and relationships. If the page cannot be read automatically you can paste its text instead. |
 | **AI Generate Scenario** | Describe the story you want, or let it invent one at random. It fills in the same fields as the link import, so a new scenario starts with every system already in use. |
 | **Dual view** | Switch between a chat feed and a visual novel stage with large sprites, a backdrop, auto-advance and tap navigation. |
 | **Branch editing** | Edit any message, delete the turns after it and regenerate from there. Every earlier wording is kept in the message history and can be restored. |
@@ -65,7 +65,7 @@ The whole app is one file, `index.html`. Tailwind and `marked` load from a CDN. 
 
 | Feature | Description |
 | :--- | :--- |
-| **Image generation** | Gemini Flash Image first, then a local MeinaMix server, then a public renderer. MeinaMix portraits keep a locked seed per character for a consistent look. |
+| **Image generation** | Gemini Flash Image first, then a local SDXL server, then a public renderer. TensorArt (SFW only) can be picked by hand. Local portraits keep a locked seed per character for a consistent look. |
 | **Pixabay backdrops** | Search free photos and save them straight into the Backdrop Library. The panel suggests searches from the scenario text and the current location. A Pixabay API key is needed. |
 | **Music browser** | Search Jamendo for full songs and Freesound for ambience, then save them to the Music Library. Jamendo needs a free client ID and Freesound needs an API key. |
 | **Voice acting** | Three engines. Kokoro runs in the browser and sounds the most natural. Kitten TTS is the lightest. Chatterbox runs on your own machine with cloned voices. Auto picks whichever is reachable. Voice Lab can match or clone a voice per character. |
@@ -91,13 +91,13 @@ ZetaForge works with only a Gemini API key. Every generation step can instead ru
 - **LLM profiles** (Setup, then Routine Chat Inference): Workstation (Laptop), Oracle Cloud and Proxy. Each has a URL, model name, optional key, context cap and ping target. A fourth choice, Smart Auto-Routing, pings Workstation, then Oracle Cloud, then the Proxy (only when it has a key) and uses the first that responds. The Workstation profile accepts a LAN address and a Fallback URL such as a tunnel. Browsers block plain `http://` requests from an HTTPS page, so a LAN address only works when ZetaForge itself is opened over HTTP or from a local file. Use an HTTPS tunnel as the Fallback URL for everything else.
 - **Companion scripts** (run on the machine that hosts your model):
   - `start_chatterbox_server.py` runs Chatterbox TTS with voice cloning.
-  - `start_image_fallback_server.py` wraps a local SD1.5 and LCM-LoRA (MeinaMix) pipeline for image generation.
+  - `start_image_fallback_server.py` runs a local SDXL pipeline (NoobAI XL by default, with an LCM-LoRA speed-up) and an optional signed TensorArt route.
   - `reverse_proxy.py` puts the LLM (`/v1/*`), image fallback (`/image/*`) and Chatterbox TTS behind one port so one tunnel covers all three.
   - `ngrok_tunnel_core.bat` restarts LM Studio with CORS on, loads the model, starts the helper servers and opens an ngrok tunnel.
   - `cloudflare_tunnel_core.bat` does the same with Cloudflare Tunnel, which has no browser warning page.
   - `oracle_llm_setup.md` covers running a model on Oracle Cloud's free tier.
 - **Google Colab option**: `Llama-3_1-Stheno_ZetaForge_Colab_Notebook.ipynb` runs a Stheno model on a Colab GPU and exposes it through ngrok. `launch_colab.py` opens the notebook and can try the Run all shortcut. `zeta_colab_server.py` is a single file version for a Colab cell. Your ngrok token is read from Colab secrets or an environment variable and is never stored in the repo.
-- **Image fallback chain**: Gemini, then your local MeinaMix server, then pollinations.ai. Each step is tried when the one before is rate limited, refuses the scene or is not set up.
+- **Image fallback chain**: Gemini, then your local SDXL server, then pollinations.ai. Each step is tried when the one before is rate limited, refuses the scene or is not set up.
 - **Known limit with free ngrok**: a free ngrok tunnel answers cross-origin preflight requests with its own warning page, which has no CORS headers, so the browser blocks the call. Use the Cloudflare launcher, a paid ngrok plan or another tunnel such as Tailscale Funnel.
 
 ---
@@ -132,10 +132,10 @@ ZetaForge AI (index.html)
 │   ├── Endpoint resolver (Gemini, Workstation, Oracle, Proxy, Smart Auto-Routing)
 │   ├── System prompt builder and context cache manager
 │   ├── Call layer (retry, backoff and streaming, no retry on client errors)
-│   ├── Scenario builder (Zeta link import and AI generation)
+│   ├── Scenario builder (Zeta and JanitorAI link import, and AI generation)
 │   ├── Background maintenance (relationship events, lorebook extraction, arcs)
 │   ├── Reply suggester, Enhance and visual prompt writer
-│   ├── Image generator (Gemini, local MeinaMix, public fallback)
+│   ├── Image generator (Gemini, local SDXL, TensorArt, public fallback)
 │   └── Voice engine (Kokoro, Kitten, Chatterbox, Auto)
 │
 └── Image pipeline
@@ -156,4 +156,4 @@ With no local data, ZetaForge starts a scenario named **Simulation** with **Bob*
 
 Story state, characters, generated images, lorebook entries and raw messages are stored in the browser. Use the JSON backup to move or restore a story. API keys for Gemini, Pixabay and Freesound, the Jamendo client ID and local endpoint keys sit in the app's local state, so treat them as secrets. A public tunnel URL is sensitive too, because anyone who has it can reach your model server.
 
-Two features contact outside services. The Zeta link import requests the public plot address (without the share code) from the site and from free page reader relays when direct reading is blocked. The app asks you to confirm once before the first relay request. The Pixabay, Jamendo and Freesound browsers send your search words to those services.
+Two features contact outside services. The Zeta and JanitorAI link import requests the public page address (without the share code) from the site and from free page reader relays when direct reading is blocked. The app asks you to confirm once before the first relay request. The Pixabay, Jamendo and Freesound browsers send your search words to those services.
